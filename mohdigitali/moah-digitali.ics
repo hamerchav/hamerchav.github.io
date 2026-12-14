@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Hamerchav//Moah Digitali//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:moah-digitali-20261220@hamerhav-work.com
+DTSTAMP:20261214T090000Z
+DTSTART:20261220T183000Z
+DTEND:20261220T193000Z
+SUMMARY:המוח הדיגיטלי | המרחב
+DESCRIPTION:מפגש חינמי בכפר הווירטואלי של המרחב. הקישור לכניסה יגיע אלי
+ ך במייל לפני המפגש.\nhttps://hamerhav-work.com/mohdigitali/
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:המוח הדיגיטלי מתחיל בעוד חצי שעה
+END:VALARM
+END:VEVENT
+END:VCALENDAR
