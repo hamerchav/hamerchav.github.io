@@ -570,6 +570,13 @@
     const nm = inputs.find(i => i !== em && i.type === 'text' && !/phone|tel|mobile|cell/i.test(i.name + i.id));
     try { sessionStorage.setItem('mb_signup', JSON.stringify({ name: nm ? nm.value.trim() : '', email: em ? em.value.trim() : '' })); } catch (e) {}
   });
+  // Stamp the moment the sign-up button is pressed with name and email filled, for the Lead event on the thank-you page
+  const markSubmit = () => {
+    const em = slot.querySelector('#email, input[name="eMail"]'), nm = slot.querySelector('[id="1"]');
+    if (em && em.value.trim() && (!nm || nm.value.trim())) { try { localStorage.setItem('mb_submitted', String(Date.now())); } catch (e) {} }
+  };
+  slot.addEventListener('click', e => { if (e.target.closest('.fc_button, [type="submit"]')) markSubmit(); }, true);
+  slot.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) markSubmit(); }, true);
   const formObs = new MutationObserver(fixForm);
   formObs.observe(slot, { childList: true, subtree: true });
 
