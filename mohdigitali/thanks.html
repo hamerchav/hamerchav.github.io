@@ -125,6 +125,26 @@
   .device p { margin: 0; }
   .device b { display: block; text-wrap: balance; font-family: var(--f-head); font-weight: 800; font-size: 21px; line-height: 1.3; color: var(--ink); }
   .device span { display: block; margin-top: 2px; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
+  /* questionnaire */
+  .quiz { margin-top: 18px; display: grid; gap: 18px; }
+  .quiz fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .quiz legend { padding: 0; font-family: var(--f-head); font-weight: 700; font-size: 21px; color: var(--ink); margin-bottom: 10px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opts label { position: relative; cursor: pointer; }
+  .opts input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .opts span { display: inline-block; padding: 9px 16px 10px; border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); font-family: var(--f-head); font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--ink); }
+  .opts input:checked + span { background: var(--ink); color: #fff; }
+  .opts input:focus-visible + span { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .field { display: grid; gap: 8px; }
+  .field .lbl { font-family: var(--f-head); font-weight: 700; font-size: 21px; color: var(--ink); }
+  .field input { font: inherit; font-size: 19px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+  .field input:focus { outline: none; border-color: var(--violet); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .quiz .btn { justify-self: start; min-width: 160px; cursor: pointer; }
+  .quiz-msg { margin: 0; color: var(--pink); font-weight: 700; }
+  .quiz-msg:empty { display: none; }
+  .quiz-done { margin-top: 16px; padding: 14px 16px; background: var(--paper); border-radius: 6px; border-right: 5px solid var(--violet); }
+  .quiz-done p { margin: 0; }
 </style>
 </head>
 <body>
@@ -158,10 +178,10 @@
     <h2>מה עכשיו?</h2>
 
     <div class="steps">
-      <!-- 1: the link to the room -->
+      <!-- 1: find our email (it may land in spam) -->
       <section class="step">
-        <div class="hd"><span class="badge" style="background:var(--violet)">1</span><h3>הקישור יגיע אלייך במייל</h3></div>
-        <p>לפני המפגש נשלח לך במייל את הקישור לכניסה לכפר הווירטואלי. <b>אם הוא לא מופיע בתיבה, כדאי לחפש גם בספאם.</b></p>
+        <div class="hd"><span class="badge" style="background:var(--violet)">1</span><h3>רגע לפני הכל: תמצאי את המייל שלנו</h3></div>
+        <p>שלחנו לך עכשיו מייל אישור. אם הוא לא בתיבה, הוא כנראה מחכה בספאם או בקידומי מכירות. <b>כדאי לסמן "זה לא ספאם" ולהוסיף אותנו לאנשי הקשר,</b> כי שם יגיעו הקישור לכפר, התזכורות וההקלטה.</p>
         <div class="wa" id="wa">
           <p>רוצה לקבל את הקישור גם בוואטסאפ? הצטרפי לקבוצה של המפגש.</p>
           <!-- WhatsApp group: put the invite link in href to show this box -->
@@ -169,6 +189,49 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg>
             להצטרפות לקבוצה<span class="vh"> (נפתח בוואטסאפ)</span>
           </a>
+        </div>
+      </section>
+
+      <!-- 2: a short questionnaire on where she stands; answers go to Galia's sheet -->
+      <section class="step quiz-step" id="shaalon" hidden>
+        <div class="hd"><span class="badge" style="background:var(--pink)">2</span><h3>ספרי לי איפה את עומדת</h3></div>
+        <p>הכלים האלה משתנים כל הזמן, ואני עובדת על המפגש עד הרגע האחרון. ככל שאדע יותר איפה את נמצאת, כך אוכל ליצור מפגש מדויק יותר. ארבע שאלות, דקה אחת.</p>
+        <form class="quiz" id="quiz" data-endpoint="https://script.google.com/macros/s/AKfycbwYHQL2svDZx-GK0LyWeInR01hlAoaIRAdEu5WRRTvGnRl2P0TqqsfZ7K_tGNPfUztK/exec" novalidate>
+          <fieldset>
+            <legend>נוטבוק</legend>
+            <div class="opts">
+              <label><input type="radio" name="nb" value="לא מכירה"><span>לא מכירה</span></label>
+              <label><input type="radio" name="nb" value="שמעתי ולא ניסיתי"><span>שמעתי ולא ניסיתי</span></label>
+              <label><input type="radio" name="nb" value="עובדת איתו לפעמים"><span>עובדת איתו לפעמים</span></label>
+              <label><input type="radio" name="nb" value="עובדת איתו הרבה"><span>עובדת איתו הרבה</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>חיברת פעם מחברת של נוטבוק לג'מיני?</legend>
+            <div class="opts">
+              <label><input type="radio" name="gem" value="כן"><span>כן</span></label>
+              <label><input type="radio" name="gem" value="עוד לא"><span>עוד לא</span></label>
+              <label><input type="radio" name="gem" value="לא ידעתי שאפשר"><span>לא ידעתי שאפשר</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>סוכנים</legend>
+            <div class="opts">
+              <label><input type="radio" name="ag" value="עוד לא"><span>עוד לא</span></label>
+              <label><input type="radio" name="ag" value="ניסיתי"><span>ניסיתי</span></label>
+              <label><input type="radio" name="ag" value="יש לי סוכן שעובד בשבילי"><span>יש לי סוכן שעובד בשבילי</span></label>
+            </div>
+          </fieldset>
+          <label class="field"><span class="lbl">מה הכי היית רוצה לקחת מהמפגש? <span class="opt">לא חובה</span></span>
+            <input type="text" name="want" maxlength="400" autocomplete="off"></label>
+          <label class="field" id="who" hidden><span class="lbl">המייל שאיתו נרשמת</span>
+            <input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
+          <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn">שליחה</button>
+          <p class="quiz-msg" id="quiz-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div class="quiz-done" id="quiz-done" hidden>
+          <p><b>תודה, קיבלתי!</b> ככה אוכל להתאים את המפגש אלייך.</p>
         </div>
       </section>
 
@@ -215,6 +278,30 @@
     f.allowFullscreen = true;
     v.appendChild(f);
     document.getElementById('video-step').hidden = false;
+  }
+  // Questionnaire: shown once its address is filled in. Name and email come from the sign-up form on this device (kept only for this tab).
+  const quiz = document.getElementById('quiz'), endpoint = quiz.dataset.endpoint;
+  if (endpoint) {
+    document.getElementById('shaalon').hidden = false;
+    let who = {};
+    try { who = JSON.parse(sessionStorage.getItem('mb_signup') || '{}'); } catch (e) {}
+    const needEmail = !who.email;
+    if (needEmail) document.getElementById('who').hidden = false;
+    const msg = document.getElementById('quiz-msg');
+    quiz.addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const fd = new FormData(quiz);
+      if (!fd.get('nb') && !fd.get('gem') && !fd.get('ag') && !String(fd.get('want') || '').trim()) { msg.textContent = 'אפשר לבחור לפחות תשובה אחת.'; return; }
+      const email = needEmail ? String(fd.get('email') || '').trim() : who.email;
+      if (needEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'כדאי לכתוב את המייל שאיתו נרשמת, כדי שנדע שהתשובות שלך.'; return; }
+      const body = new URLSearchParams({ name: who.name || '', email, nb: fd.get('nb') || '', gem: fd.get('gem') || '', ag: fd.get('ag') || '', want: fd.get('want') || '', hp: fd.get('hp') || '', src: location.hash === '#shaalon' ? 'mail' : 'thanks' });
+      const btn = quiz.querySelector('button'); btn.disabled = true; msg.textContent = '';
+      try {
+        await fetch(endpoint, { method: 'POST', mode: 'no-cors', body });
+        quiz.hidden = true; document.getElementById('quiz-done').hidden = false;
+        try { sessionStorage.removeItem('mb_signup'); } catch (e) {}
+      } catch (e) { btn.disabled = false; msg.textContent = 'משהו לא עבר. אפשר לנסות שוב בעוד רגע.'; }
+    });
   }
   document.querySelectorAll('.step:not([hidden]) .badge').forEach((b, i) => b.textContent = i + 1);
 </script>

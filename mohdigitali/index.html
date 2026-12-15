@@ -557,6 +557,13 @@
       if (lbl) { const t = document.createElement('span'); t.className = 'consent-txt'; t.textContent = 'אשמח לקבל מהמרחב הזמנות למפגשים הבאים, כלים ותוכן לעסק במייל וב־SMS. אפשר להסיר את עצמך בכל רגע.'; lbl.appendChild(t); }
     }
   };
+  // Keep the name and email typed in the form for this tab only, so the questionnaire on the thank-you page can link the answers to the sign-up
+  slot.addEventListener('input', () => {
+    const inputs = [...slot.querySelectorAll('input')].filter(i => ['text', 'email', 'tel'].includes(i.type));
+    const em = inputs.find(i => i.type === 'email' || /mail/i.test(i.name + i.id + (i.placeholder || '')));
+    const nm = inputs.find(i => i !== em && i.type === 'text' && !/phone|tel|mobile|cell/i.test(i.name + i.id));
+    try { sessionStorage.setItem('mb_signup', JSON.stringify({ name: nm ? nm.value.trim() : '', email: em ? em.value.trim() : '' })); } catch (e) {}
+  });
   const formObs = new MutationObserver(fixForm);
   formObs.observe(slot, { childList: true, subtree: true });
 
