@@ -549,6 +549,10 @@
   // sendmsg form: page's own button text, no trailing colons, and an unticked marketing-consent box (Communications Law 30A)
   const slot = document.getElementById('form-slot');
   const fixForm = () => {
+    // Tab order follows the page's structure, not the visual order, so move the name row in front of the email row
+    const nameRow = slot.querySelector('.fc-row-field:has(#\\31)') || (slot.querySelector('input[name="1"]') || {}).closest?.('.fc-row-field');
+    const mailRow = (slot.querySelector('#email') || {}).closest?.('.fc-row-field');
+    if (nameRow && mailRow && nameRow.parentNode === mailRow.parentNode && (mailRow.compareDocumentPosition(nameRow) & Node.DOCUMENT_POSITION_FOLLOWING)) mailRow.parentNode.insertBefore(nameRow, mailRow);
     const btn = slot.querySelector('.fc_button'); if (btn && btn.value !== 'אני רוצה להצטרף') btn.value = 'אני רוצה להצטרף';
     slot.querySelectorAll('.fc-row-field .fc-text').forEach(el => { if (el.textContent.endsWith(':')) el.textContent = el.textContent.slice(0, -1); });
     const cb = slot.querySelector('.fc-checkbox-row input[type="checkbox"]');
