@@ -225,14 +225,14 @@
           </fieldset>
           <label class="field"><span class="lbl">מה הכי היית רוצה לקחת מהמפגש? <span class="opt">לא חובה</span></span>
             <input type="text" name="want" maxlength="400" autocomplete="off"></label>
-          <label class="field" id="who" hidden><span class="lbl">המייל שאיתו נרשמת</span>
+          <label class="field" id="who" hidden><span class="lbl">המייל שאיתו נרשמת <span class="opt">לא חובה, אבל ככה אדע שאלה התשובות שלך</span></span>
             <input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email"></label>
           <input type="text" name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn">שליחה</button>
           <p class="quiz-msg" id="quiz-msg" role="status" aria-live="polite"></p>
         </form>
         <div class="quiz-done" id="quiz-done" hidden>
-          <p><b>תודה, קיבלתי!</b> ככה אוכל להתאים את המפגש אלייך.</p>
+          <p><b>תודה, קיבלתי!</b> ככה אוכל ליצור מפגש מדויק יותר.</p>
         </div>
       </section>
 
@@ -295,7 +295,7 @@
       const fd = new FormData(quiz);
       if (!fd.get('nb') && !fd.get('gem') && !fd.get('ag') && !String(fd.get('want') || '').trim()) { msg.textContent = 'אפשר לבחור לפחות תשובה אחת.'; return; }
       const email = needEmail ? String(fd.get('email') || '').trim() : who.email;
-      if (needEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'כדאי לכתוב את המייל שאיתו נרשמת, כדי שנדע שהתשובות שלך.'; return; }
+      if (needEmail && email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'נראה שחסר משהו בכתובת המייל. אפשר לתקן, או למחוק אותה ולשלוח בלי.'; return; }
       const body = new URLSearchParams({ name: who.name || '', email, nb: fd.get('nb') || '', gem: fd.get('gem') || '', ag: fd.get('ag') || '', want: fd.get('want') || '', hp: fd.get('hp') || '', src: location.hash === '#shaalon' ? 'mail' : 'thanks' });
       const btn = quiz.querySelector('button'); btn.disabled = true; msg.textContent = '';
       try {
